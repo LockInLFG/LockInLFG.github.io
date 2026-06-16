@@ -146,14 +146,17 @@
                 </div>
 
                 <div class="flex flex-col mb-6">
-                    <div class="flex items-start gap-3 bg-[#11141A]/50 p-3 rounded border border-gray-800">
-                        <input type="checkbox" id="terms" class="mt-1 custom-checkbox cursor-pointer">
-                        <label for="terms" class="text-[10px] text-gray-400 leading-tight cursor-pointer">
+                    <div class="flex items-center gap-3 bg-[#11141A]/50 p-3 rounded border border-gray-800">
+                        
+                        <input type="checkbox" id="terms" class="custom-checkbox cursor-pointer flex-shrink-0 m-0">
+                        
+                        <label for="terms" class="text-[10px] text-gray-400 leading-snug cursor-pointer pt-[2px]">
                             I acknowledge the <a href="#" class="text-[#FF4655] hover:underline">Terms of Service</a> and <a href="#" class="text-[#FF4655] hover:underline">Privacy Policy</a>.
                         </label>
                     </div>
                     <p id="err-reg-terms" class="error-msg text-[#FF4655] text-[10px] font-bold tracking-widest uppercase mt-1 pl-1 hidden"></p>
                 </div>
+                    
 
                 <button onclick="handleRegistration()" class="val-clip w-full bg-[#FF4655] hover:bg-red-500 text-white font-bold py-4 text-sm tracking-widest uppercase transition mb-4 shadow-[0_0_15px_rgba(255,70,85,0.4)]">
                     Create Profile
@@ -341,14 +344,14 @@
         </div>
 
         <div id="screen-profile" class="app-screen pt-6 px-6 pb-24 relative">
-            <div class="flex items-center justify-between mb-8">
-                <div class="flex items-center gap-4">
-                    <button onclick="navTo('screen-home')" class="text-gray-400 hover:text-white p-2 bg-[#11141A] rounded-lg focus:outline-none">
+            <div class="flex items-center justify-between mb-8 w-full">
+                <div class="flex items-center gap-3">
+                    <button onclick="navTo('screen-home')" class="text-gray-400 hover:text-white p-2 bg-[#11141A] rounded-lg focus:outline-none flex-shrink-0 flex items-center justify-center">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                     </button>
-                    <h2 class="text-lg font-black val-font uppercase tracking-widest text-white">Player Intel</h2>
+                    <h2 class="text-lg font-black val-font uppercase tracking-widest text-white leading-none whitespace-nowrap pt-1">Player Intel</h2>
                 </div>
-                <button id="btn-edit-profile" onclick="toggleEditProfile()" class="text-[#FF4655] text-xs font-bold uppercase tracking-widest hover:text-white transition">
+                <button id="btn-edit-profile" onclick="toggleEditProfile()" class="text-[#FF4655] text-xs font-bold uppercase tracking-widest hover:text-white transition flex-shrink-0 pt-1">
                     Edit
                 </button>
             </div>
