@@ -40,7 +40,7 @@
                 <button class="flex items-center gap-4 hover:text-white w-full text-left"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> About</button>
             </nav>
             <div class="mt-auto border-t border-gray-800 pt-6">
-                <button onclick="navTo('screen-login'); toggleMenu()" class="text-gray-500 hover:text-[#FF4655] font-bold text-sm tracking-widest uppercase flex items-center gap-2">
+                <button onclick="handleLogout()" class="text-gray-500 hover:text-[#FF4655] font-bold text-sm tracking-widest uppercase flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg> Log Out
                 </button>
             </div>
@@ -50,21 +50,28 @@
             <div class="absolute inset-0 bg-gradient-to-t from-[#0F1923] via-[#0F1923]/90 to-[#0F1923]/60 z-0"></div>
             
             <div class="relative z-10 w-full h-full px-8 flex flex-col justify-center">
-                <div class="text-4xl font-black val-font tracking-widest text-white flex items-center justify-center gap-2 mb-2">
+                <div class="text-4xl font-black val-font tracking-widest text-white flex items-center justify-center gap-2 mb-2 mt-8">
                     <span class="text-[#FF4655] animate-pulse">//</span> LOCKIN
                 </div>
                 <p class="text-center text-gray-400 text-sm tracking-widest uppercase mb-10 font-bold">Esports Ecosystem</p>
 
-                <div class="space-y-4 mb-6">
+                <div class="space-y-3 mb-6">
                     <div>
-                        <input type="email" placeholder="EMAIL ADDRESS" class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
+                        <input type="email" id="login-email" placeholder="EMAIL ADDRESS" class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
+                        <p id="err-login-email" class="error-msg text-[#FF4655] text-[10px] font-bold tracking-widest uppercase mt-1 pl-1 hidden"></p>
                     </div>
                     <div>
-                        <input type="password" placeholder="PASSWORD" class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
+                        <div class="relative">
+                            <input type="password" id="login-password" placeholder="PASSWORD" class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 pr-10 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
+                            <button type="button" onclick="togglePassword('login-password', 'eye-login')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-white transition focus:outline-none">
+                                <svg id="eye-login" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </button>
+                        </div>
+                        <p id="err-login-password" class="error-msg text-[#FF4655] text-[10px] font-bold tracking-widest uppercase mt-1 pl-1 hidden"></p>
                     </div>
                 </div>
 
-                <button onclick="navTo('screen-home')" class="val-clip w-full bg-[#FF4655] hover:bg-red-500 text-white font-bold py-4 text-sm tracking-widest uppercase transition mb-4 shadow-[0_0_15px_rgba(255,70,85,0.4)]">
+                <button onclick="handleLogin()" class="val-clip w-full bg-[#FF4655] hover:bg-red-500 text-white font-bold py-4 text-sm tracking-widest uppercase transition mb-4 shadow-[0_0_15px_rgba(255,70,85,0.4)]">
                     Login to System
                 </button>
                 
@@ -100,41 +107,52 @@
             <div class="absolute inset-0 bg-gradient-to-t from-[#0F1923] via-[#0F1923]/95 to-[#0F1923]/80 z-0"></div>
             
             <div class="relative z-10 w-full h-full px-8 flex flex-col justify-center">
-                <div class="text-3xl font-black val-font tracking-widest text-white flex items-center justify-center gap-2 mb-2">
+
+                <div class="text-3xl font-black val-font tracking-widest text-white flex items-center justify-center gap-2 mb-2 mt-8">
                     <span class="text-[#FF4655] animate-pulse">//</span> INITIALIZE
                 </div>
                 <p class="text-center text-gray-400 text-xs tracking-widest uppercase mb-8 font-bold">New Agent Registration</p>
 
-                <div class="space-y-4 mb-4">
+                <div class="space-y-3 mb-4">
                     <div>
                         <input type="text" id="reg-username" placeholder="USERNAME" required class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
+                        <p id="err-reg-username" class="error-msg text-[#FF4655] text-[10px] font-bold tracking-widest uppercase mt-1 pl-1 hidden"></p>
                     </div>
+                    
                     <div>
                         <input type="email" id="reg-email" placeholder="EMAIL ADDRESS" required class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
+                        <p id="err-reg-email" class="error-msg text-[#FF4655] text-[10px] font-bold tracking-widest uppercase mt-1 pl-1 hidden"></p>
                     </div>
                     
-                    <div class="relative">
-                        <input type="password" id="reg-password" placeholder="PASSWORD" required class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 pr-10 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
-                        <button type="button" onclick="togglePassword('reg-password', 'eye-pass')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-white transition focus:outline-none">
-                            <svg id="eye-pass" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                        </button>
+                    <div>
+                        <div class="relative">
+                            <input type="password" id="reg-password" placeholder="PASSWORD" required class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 pr-10 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
+                            <button type="button" onclick="togglePassword('reg-password', 'eye-pass')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-white transition focus:outline-none">
+                                <svg id="eye-pass" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </button>
+                        </div>
+                        <p id="err-reg-password" class="error-msg text-[#FF4655] text-[10px] font-bold tracking-widest uppercase mt-1 pl-1 hidden"></p>
                     </div>
                     
-                    <div class="relative">
-                        <input type="password" id="reg-confirm" placeholder="CONFIRM PASSWORD" required class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 pr-10 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
-                        <button type="button" onclick="togglePassword('reg-confirm', 'eye-confirm')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-white transition focus:outline-none">
-                            <svg id="eye-confirm" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                        </button>
+                    <div>
+                        <div class="relative">
+                            <input type="password" id="reg-confirm" placeholder="CONFIRM PASSWORD" required class="w-full bg-[#11141A] border border-gray-700 rounded-lg px-4 py-3 pr-10 text-sm text-white focus:outline-none focus:border-[#FF4655] font-mono transition">
+                            <button type="button" onclick="togglePassword('reg-confirm', 'eye-confirm')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-white transition focus:outline-none">
+                                <svg id="eye-confirm" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </button>
+                        </div>
+                        <p id="err-reg-confirm" class="error-msg text-[#FF4655] text-[10px] font-bold tracking-widest uppercase mt-1 pl-1 hidden"></p>
                     </div>
                 </div>
 
-                <p id="reg-error" class="text-[#FF4655] text-[10px] font-bold tracking-widest uppercase text-center hidden mb-2"></p>
-
-                <div class="flex items-start gap-3 mb-6 bg-[#11141A]/50 p-3 rounded border border-gray-800">
-                    <input type="checkbox" id="terms" class="mt-1 custom-checkbox cursor-pointer">
-                    <label for="terms" class="text-[10px] text-gray-400 leading-tight cursor-pointer">
-                        I acknowledge the <a href="#" class="text-[#FF4655] hover:underline">Terms of Service</a> and <a href="#" class="text-[#FF4655] hover:underline">Privacy Policy</a>.
-                    </label>
+                <div class="flex flex-col mb-6">
+                    <div class="flex items-start gap-3 bg-[#11141A]/50 p-3 rounded border border-gray-800">
+                        <input type="checkbox" id="terms" class="mt-1 custom-checkbox cursor-pointer">
+                        <label for="terms" class="text-[10px] text-gray-400 leading-tight cursor-pointer">
+                            I acknowledge the <a href="#" class="text-[#FF4655] hover:underline">Terms of Service</a> and <a href="#" class="text-[#FF4655] hover:underline">Privacy Policy</a>.
+                        </label>
+                    </div>
+                    <p id="err-reg-terms" class="error-msg text-[#FF4655] text-[10px] font-bold tracking-widest uppercase mt-1 pl-1 hidden"></p>
                 </div>
 
                 <button onclick="handleRegistration()" class="val-clip w-full bg-[#FF4655] hover:bg-red-500 text-white font-bold py-4 text-sm tracking-widest uppercase transition mb-4 shadow-[0_0_15px_rgba(255,70,85,0.4)]">
@@ -309,7 +327,7 @@
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex justify-between items-baseline mb-1">
-                            <h3 class="text-sm font-bold text-white truncate flex items-center gap-1">LockIn System <svg class="w-3 h-3 text-[#FF4655]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg></h3>
+                            <h3 class="text-sm font-bold text-white truncate flex items-center gap-1">LockIn System</h3>
                             <span class="text-[10px] text-gray-600 font-medium">OCT 12</span>
                         </div>
                         <p class="text-xs text-gray-500 truncate font-mono">MATCH FOUND! Discord ID Encrypted.</p>
@@ -323,11 +341,16 @@
         </div>
 
         <div id="screen-profile" class="app-screen pt-6 px-6 pb-24 relative">
-            <div class="flex items-center gap-4 mb-8">
-                <button onclick="navTo('screen-home')" class="text-gray-400 hover:text-white p-2 bg-[#11141A] rounded-lg focus:outline-none">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-4">
+                    <button onclick="navTo('screen-home')" class="text-gray-400 hover:text-white p-2 bg-[#11141A] rounded-lg focus:outline-none">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    </button>
+                    <h2 class="text-lg font-black val-font uppercase tracking-widest text-white">Player Intel</h2>
+                </div>
+                <button id="btn-edit-profile" onclick="toggleEditProfile()" class="text-[#FF4655] text-xs font-bold uppercase tracking-widest hover:text-white transition">
+                    Edit
                 </button>
-                <h2 class="text-lg font-black val-font uppercase tracking-widest text-white">Player Intel</h2>
             </div>
 
             <div class="flex flex-col items-center mb-8">
@@ -342,23 +365,54 @@
             <div class="grid grid-cols-2 gap-3 mb-8">
                 <div class="bg-[#11141A] p-4 rounded-xl border border-gray-800">
                     <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1">Riot ID</p>
-                    <p class="text-sm font-bold text-white">TenZ#NA1</p>
+                    <p id="txt-riot" class="text-sm font-bold text-white">TenZ#NA1</p>
+                    <input type="text" id="inp-riot" class="hidden w-full bg-[#0F1923] border border-[#FF4655] text-sm text-white focus:outline-none p-2 rounded mt-1" value="TenZ#NA1">
                 </div>
                 <div class="bg-[#11141A] p-4 rounded-xl border border-gray-800">
                     <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1">Server</p>
-                    <p class="text-sm font-bold text-white">North America</p>
+                    <p id="txt-server" class="text-sm font-bold text-white">North America</p>
+                    <select id="inp-server" class="hidden w-full bg-[#0F1923] border border-[#FF4655] text-sm text-white focus:outline-none p-2 rounded mt-1">
+                        <option value="North America">North America</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Asia Pacific">Asia Pacific</option>
+                        <option value="Latin America">Latin America</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Korea">Korea</option>
+                    </select>
                 </div>
                 <div class="bg-[#11141A] p-4 rounded-xl border border-gray-800">
                     <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1">Rank</p>
-                    <p class="text-sm font-bold text-amber-400 flex items-center gap-2">Radiant</p>
+                    <p id="txt-rank" class="text-sm font-bold text-amber-400">Radiant</p>
+                    <select id="inp-rank" class="hidden w-full bg-[#0F1923] border border-[#FF4655] text-sm text-amber-400 focus:outline-none p-2 rounded mt-1">
+                        <option value="Iron">Iron</option>
+                        <option value="Bronze">Bronze</option>
+                        <option value="Silver">Silver</option>
+                        <option value="Gold">Gold</option>
+                        <option value="Platinum">Platinum</option>
+                        <option value="Diamond">Diamond</option>
+                        <option value="Ascendant">Ascendant</option>
+                        <option value="Immortal">Immortal</option>
+                        <option value="Radiant">Radiant</option>
+                    </select>
                 </div>
                 <div class="bg-[#11141A] p-4 rounded-xl border border-gray-800">
                     <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1">Main Role</p>
-                    <p class="text-sm font-bold text-white">Duelist</p>
+                    <p id="txt-role" class="text-sm font-bold text-white">Duelist</p>
+                    <select id="inp-role" class="hidden w-full bg-[#0F1923] border border-[#FF4655] text-sm text-white focus:outline-none p-2 rounded mt-1">
+                        <option value="Duelist">Duelist</option>
+                        <option value="Initiator">Initiator</option>
+                        <option value="Controller">Controller</option>
+                        <option value="Sentinel">Sentinel</option>
+                        <option value="Flex">Flex</option>
+                    </select>
                 </div>
             </div>
 
-            <button onclick="navTo('screen-login')" class="w-full bg-transparent border border-gray-700 hover:border-[#FF4655] hover:text-[#FF4655] text-gray-500 font-bold py-3 rounded-lg text-xs tracking-widest uppercase transition focus:outline-none">
+            <button id="btn-save-profile" onclick="saveProfile()" class="hidden w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 mb-4 rounded-lg text-xs tracking-widest uppercase transition focus:outline-none">
+                Save Database Changes
+            </button>
+
+            <button onclick="handleLogout()" class="w-full bg-transparent border border-gray-700 hover:border-[#FF4655] hover:text-[#FF4655] text-gray-500 font-bold py-3 rounded-lg text-xs tracking-widest uppercase transition focus:outline-none">
                 Log Out Instance
             </button>
         </div>
@@ -381,22 +435,23 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                 <span class="text-[9px] font-bold tracking-widest uppercase">Lobby</span>
             </button>
-
             <button onclick="navTo('screen-esports')" class="nav-btn flex flex-col items-center gap-1 text-gray-500 hover:text-white transition focus:outline-none" data-target="screen-esports">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 <span class="text-[9px] font-bold tracking-widest uppercase">VCT</span>
             </button>
-
             <button onclick="navTo('screen-chat')" class="nav-btn flex flex-col items-center gap-1 text-gray-500 hover:text-white transition relative focus:outline-none" data-target="screen-chat">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                 <span class="text-[9px] font-bold tracking-widest uppercase">Chat</span>
                 <span class="absolute top-0 right-1 w-2 h-2 bg-[#FF4655] rounded-full"></span>
             </button>
-            
             <button onclick="navTo('screen-profile')" class="nav-btn flex flex-col items-center gap-1 text-gray-500 hover:text-white transition focus:outline-none" data-target="screen-profile">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                 <span class="text-[9px] font-bold tracking-widest uppercase">Profile</span>
             </button>
+        </div>
+
+        <div id="toast-popup" class="absolute bottom-28 left-1/2 transform -translate-x-1/2 bg-[#11141A] border-t-2 border-[#FF4655] text-white px-6 py-4 shadow-[0_10px_30px_rgba(0,0,0,0.8)] z-[100] hidden opacity-0 transition-all duration-300 text-center flex flex-col items-center justify-center min-w-[280px] w-11/12 rounded-xl">
+            <span id="toast-msg" class="text-sm font-bold tracking-widest whitespace-pre-line"></span>
         </div>
 
     </div>

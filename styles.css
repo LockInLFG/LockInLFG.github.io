@@ -74,11 +74,7 @@ h1, h2, h3, .val-font {
     animation: slideUpFade 0.5s forwards ease-out;
 }
 
-/* ==================== FORM OVERRIDES (Date & Checkbox) ==================== */
-.date-input {
-    color-scheme: dark;
-}
-
+/* ==================== FORM OVERRIDES ==================== */
 .custom-checkbox {
     appearance: none;
     background-color: var(--val-black);
@@ -197,7 +193,7 @@ body.light-mode #bottom-nav {
     border-top-color: #E5E7EB !important;
 }
 
-body.light-mode input {
+body.light-mode input, body.light-mode select {
     background-color: #FFFFFF !important;
     color: #111827 !important;
     border-color: #D1D5DB !important;
@@ -208,18 +204,17 @@ body.light-mode #screen-register .absolute.inset-0 {
     background: linear-gradient(to top, #ffffff, rgba(255,255,255,0.95), rgba(255,255,255,0.6)) !important;
 }
 
-/* Light mode specific input overrides */
-body.light-mode .date-input {
-    color-scheme: light;
-    color: #111827 !important;
-}
-
 body.light-mode .custom-checkbox {
     background-color: #FFFFFF;
     border-color: #D1D5DB;
 }
 
-/* Light mode hover fixes */
+body.light-mode #toast-popup {
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
+    border-top-color: var(--val-red) !important;
+}
+
 body.light-mode .hover\:text-white:hover {
     color: var(--val-red) !important;
 }
